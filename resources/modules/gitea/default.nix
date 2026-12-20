@@ -35,21 +35,20 @@
       settings.server = {
         HTTP_ADDR = "127.0.0.1";
         HTTP_PORT = 3030;
-        DOMAIN = "git.platatoo.com";
+        # DOMAIN = "git.platatoo.com";
         ROOT_URL = "http://git.platatoo.com/";
 
         # Gitea's own SSH server for git over SSH (Tailscale only, see firewall)
         START_SSH_SERVER = true;
         SSH_PORT = 2222; # the port shown in clone URLs
         SSH_LISTEN_PORT = 2222; # the port it listens on
-        SSH_DOMAIN = "git.platatoo.com";
       };
     };
 
     ## Open on 3030
     nginx = {
       enable = true;
-      virtualHosts.${config.services.gitea.settings.server.DOMAIN} = {
+      virtualHosts."git.platatoo.com" = {
         listen = [
           {
             addr = "0.0.0.0";

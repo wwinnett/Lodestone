@@ -27,7 +27,6 @@
     enable = true;
     libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
   };
-  systemd.services.calibre-server.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
   services.dodo-delivery-service = {
@@ -38,8 +37,34 @@
     autoAdopt = {
       enable = true;
       types = ["paper"]; # immediate, 10 at a time
-      night.types = ["book"]; # 20 an hour, 01:00–04:00: about 80 a night
+      night.types = [
+        #"book"
+      ]; # 20 an hour, 01:00–04:00: about 80 a night
     };
+  };
+
+  systemd.services.dodo-delivery-service = {
+    environment.TMPDIR = "/storage/Lilac/tmp";
+    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
+  };
+  systemd.services.dds-adopt = {
+    environment.TMPDIR = "/storage/Lilac/tmp";
+    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
+  };
+  systemd.services.dds-adopt-night = {
+    environment.TMPDIR = "/storage/Lilac/tmp";
+    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
+  };
+
+  # Big uploads go to disk, not RAM (/tmp is a tmpfs on Locomotive)
+  systemd.tmpfiles.rules = ["d /storage/Lilac/tmp 1777 root root 7d"];
+
+  systemd.services.calibre-server = {
+    environment = {
+      TMPDIR = "/storage/Lilac/tmp";
+      CALIBRE_TEMP_DIR = "/storage/Lilac/tmp";
+    };
+    unitConfig.RequiresMountsFor = ["/storage/Lilac"];
   };
 
   users.users.syncthing.extraGroups = ["storage"];
@@ -71,10 +96,10 @@
 
   services.journald = {
     storage = lib.mkForce "persistent";
-    extraConfig = ''
-      SystemMaxUse=64M
-      SyncIntervalSec=30s
-    '';
+    settings.Journal = {
+      SystemMaxUse = "64M";
+      SyncIntervalSec = "30s";
+    };
   };
 
   hardware.enableRedistributableFirmware = true;
