@@ -1,19 +1,14 @@
 ## machines/W-Mac/default.nix
-{
-  pkgs,
-  ...
-}: {
-
+{pkgs, ...}: {
   imports = [
-
   ];
   # Native ARM Linux builder — replaces Loom's QEMU-emulated aarch64 builds
   nix.linux-builder.enable = true;
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # Trust yourself as a Nix user (mirrors your NixOS machines' trusted-users setting)
-  nix.settings.trusted-users = [ "root" "tarobutter" ];
+  nix.settings.trusted-users = ["root" "tarobutter"];
 
   networking.hostName = "W-Mac";
 
@@ -25,4 +20,15 @@
 
   # macOS-appropriate primary user (nix-darwin needs this since 24.11+)
   system.primaryUser = "b";
+
+  environment.systemPackages = [pkgs.ollama];
+
+  launchd.user.agents.ollama.serviceConfig = {
+    ProgramArguments = ["${pkgs.ollama}/bin/ollama" "serve"];
+    EnvironmentVariables.OLLAMA_HOST = "100.81.148.49:11434"; # tailnet only
+    KeepAlive = true;
+    RunAtLoad = true;
+    StandardOutPath = "/tmp/ollama.log";
+    StandardErrorPath = "/tmp/ollama.log";
+  };
 }
