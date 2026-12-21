@@ -163,4 +163,33 @@
     hibernate.enable = true;
     hybrid-sleep.enable = true;
   };
+  environment.systemPackages = [
+    (pkgs.writeShellApplication {
+      name = "tidy";
+      runtimeInputs = [pkgs.curl pkgs.jq];
+      text = ''
+        # tidy: run text through the local model on W-Mac.
+        #   cmd 2>&1 | tidy log       trim output to the lines that matter
+        #   wl-paste | tidy prompt    fix typos, keep meaning and code
+        mode="''${1:-log}"
+        host="''${TIDY_HOST:-http://100.81.148.49:11434}"
+        model="''${TIDY_MODEL:-qwen2.5:7b}"
+        case "$mode" in
+          log)    sys="Trim this terminal output for a bug report. Keep the command, every error and warning, and the last relevant lines, all verbatim. Drop repeated or routine lines. Output only the trimmed text, no commentary." ;;
+          prompt) sys="Fix spelling, typos and grammar in this message. Keep the meaning, my wording and tone, and everything inside code blocks or backticks exactly. Output only the corrected text, no commentary." ;;
+          *) echo "usage: tidy [log|prompt] < text" >&2; exit 2 ;;
+        esac
+        input="$(cat)"
+        if [ "''${#input}" -gt 60000 ]; then
+          echo "tidy: input is ''${#input} characters; filter it first (tail, grep, journalctl -p warning)" >&2
+          exit 1
+        fi
+        printf '%s' "$input" \
+          | jq -Rs --arg sys "$sys" --arg model "$model" \
+              '{model: $model, stream: false, system: $sys, prompt: ., options: {temperature: 0.1, num_ctx: 16384}}' \
+          | curl -sf "$host/api/generate" -d @- \
+          | jq -r .response
+      '';
+    })
+  ];
 }

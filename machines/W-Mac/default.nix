@@ -8,7 +8,7 @@
   nix.settings.experimental-features = ["nix-command" "flakes"];
 
   # Trust yourself as a Nix user (mirrors your NixOS machines' trusted-users setting)
-  nix.settings.trusted-users = ["root" "tarobutter"];
+  nix.settings.trusted-users = ["root" "tarobutter" "b"];
 
   networking.hostName = "W-Mac";
 
