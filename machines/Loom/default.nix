@@ -65,6 +65,22 @@
     port = 4500;
   };
 
+  systemd.user.services.dds-zotero-sync = {
+    description = "dds: send new Zotero papers to the inbox";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${inputs.dodo-delivery-service.packages.${pkgs.system}.default}/bin/dds zotero-sync";
+    };
+  };
+  systemd.user.timers.dds-zotero-sync = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "hourly";
+      Persistent = true;
+      RandomizedDelaySec = "5m";
+    };
+  };
+
   services.calibre-web = {
     # TODO - Add this to a user configuration file
     enable = false;
