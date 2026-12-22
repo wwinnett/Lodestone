@@ -19,6 +19,8 @@
     self.nixosModules.gitea
     self.nixosModules.pihole
 
+    self.nixosModules.well
+
     self.nixosModules.live
     # self.ecosystem.monitoring
   ];
