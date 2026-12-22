@@ -4,6 +4,7 @@
   pkgs,
   self,
   lib,
+  config,
   ...
 }: {
   imports = [
@@ -28,6 +29,9 @@
     libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
   };
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
+
+  services.postgresql.dataDir = "/storage/Lilac/postgresql/${config.services.postgresql.package.psqlSchema}";
+  systemd.services.postgresql.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
   services.dodo-delivery-service = {
     enable = true;
@@ -57,7 +61,10 @@
   };
 
   # Big uploads go to disk, not RAM (/tmp is a tmpfs on Locomotive)
-  systemd.tmpfiles.rules = ["d /storage/Lilac/tmp 1777 root root 7d"];
+  systemd.tmpfiles.rules = [
+    "d /storage/Lilac/tmp 1777 root root 7d"
+    "d /storage/Lilac/postgresql 0700 postgres postgres -"
+  ];
 
   systemd.services.calibre-server = {
     environment = {
