@@ -20,7 +20,7 @@
     self.nixosModules.pihole
     self.nixosModules.backups
 
-    self.nixosModules.well
+    inputs.well.nixosModules.default
 
     self.nixosModules.live
     # self.ecosystem.monitoring
@@ -30,6 +30,15 @@
   services.calibre-server = {
     enable = true;
     libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
+  };
+
+  services.well = {
+    enable = true;
+    orchard = "/storage/Lilac/Orchard";
+    # While the library is filling in, run every hour so it catches the Mac whenever it's awake:
+    schedule = "hourly";
+    minutes = 25;
+    # Later, once caught up: schedule = "*-*-* 01:30:00"; minutes = 180;
   };
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
