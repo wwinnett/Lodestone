@@ -21,6 +21,7 @@
     self.nixosModules.backups
 
     inputs.well.nixosModules.default
+    self.nixosModules.well # Lodestone: the Postgres database for the Well
 
     self.nixosModules.live
     # self.ecosystem.monitoring
