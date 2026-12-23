@@ -46,6 +46,7 @@
       night.types = [
         #"book"
       ]; # 20 an hour, 01:00–04:00: about 80 a night
+      batch = 20;
     };
   };
 
