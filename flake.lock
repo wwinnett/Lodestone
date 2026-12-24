@@ -723,11 +723,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798012195,
-        "narHash": "sha256-MJ4z0SDFUICXZDpq27ecR9p5h0aCS1EdhuIPQxiRzbs=",
+        "lastModified": 1798083543,
+        "narHash": "sha256-/MjcWFN13rjvcicy5D1/8TjKdmeY+dvUn9jhDdXtLlk=",
         "ref": "main",
-        "rev": "f17d49264ae319705dcff3bb8fa69d8117e8c5ec",
-        "revCount": 5,
+        "rev": "56ea87c05aa2ce41493f9e3f160a6230a3badd26",
+        "revCount": 6,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git"
       },
