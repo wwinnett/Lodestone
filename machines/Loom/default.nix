@@ -122,6 +122,9 @@
       permittedInsecurePackages = [
         "qtwebengine-5.15.19"
         "openssl-1.1.1w"
+
+        # Zotero still ships Firefox ESR 140 (end of life 2026-10-13). Remove once nixpkgs' zotero moves on.
+        "firefox-esr-140-bin-unwrapped-140.17.0esr"
       ];
     };
   };
