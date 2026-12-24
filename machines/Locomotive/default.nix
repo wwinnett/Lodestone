@@ -38,6 +38,11 @@
     orchard = "/storage/Lilac/Orchard";
     # While the library is filling in, run every hour so it catches the Mac whenever it's awake:
     schedule = "hourly";
+    server = {
+      enable = true;
+      host = "0.0.0.0";
+      openFirewall = true;
+    };
     minutes = 25;
     # Later, once caught up: schedule = "*-*-* 01:30:00"; minutes = 180;
   };

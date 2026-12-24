@@ -22,6 +22,7 @@
   system.primaryUser = "b";
 
   environment.systemPackages = [pkgs.ollama];
+  environment.variables.OLLAMA_HOST = "100.81.148.49:11434";
 
   launchd.user.agents.ollama.serviceConfig = {
     ProgramArguments = ["${pkgs.ollama}/bin/ollama" "serve"];
