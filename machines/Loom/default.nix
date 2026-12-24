@@ -43,6 +43,11 @@
     configDir = "/home/tarobutter/.config/syncthing";
   };
 
+  profiles.shortstack = {
+    enable = true;
+    role = "outpost";
+  };
+
   ## Profiles:
   home-manager = {
     useGlobalPkgs = true;

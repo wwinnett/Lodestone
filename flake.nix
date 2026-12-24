@@ -38,8 +38,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    pokedex = {
+      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/Pokedex.git?ref=master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     well = {
-      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git?ref=main";
+      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git?ref=master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

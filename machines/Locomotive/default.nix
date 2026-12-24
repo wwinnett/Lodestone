@@ -12,86 +12,43 @@
     ./configuration.nix
 
     self.nixosModules.go2rtc
-    self.nixosModules.anki
     # self.nixosModules.mailroom
-    self.nixosModules.dodo-delivery-service
     # self.nixosModules.homepage # <- #TODO Remove the module itself or repurpose into extending mailroom
     self.nixosModules.gitea
     self.nixosModules.pihole
     self.nixosModules.backups
-
-    inputs.well.nixosModules.default
-    self.nixosModules.well # Lodestone: the Postgres database for the Well
+    self.nixosModules.shortstack # DDS + Pokedex + the Well, Calibre, Anki
 
     self.nixosModules.live
     # self.ecosystem.monitoring
   ];
 
-  storage.alwaysMounted = ["Lilac"];
-  services.calibre-server = {
+  ## Shortstack: this is the host (the full brain).
+  profiles.shortstack = {
     enable = true;
-    libraries = ["/storage/Lilac/Orchard/51_information-sources/51-B_books"];
+    role = "host";
+    orchard = "/storage/Lilac/Orchard";
+    scratch = "/storage/Lilac/tmp"; # big uploads go to disk, not RAM (/tmp is a tmpfs here)
+    # https = true;   # after turning on HTTPS certificates in the Tailscale admin console
   };
 
   services.well = {
-    enable = true;
-    orchard = "/storage/Lilac/Orchard";
     # While the library is filling in, run every hour so it catches the Mac whenever it's awake:
     schedule = "hourly";
-    server = {
-      enable = true;
-      host = "0.0.0.0";
-      openFirewall = true;
-    };
     minutes = 25;
-    # Later, once caught up: schedule = "*-*-* 01:30:00"; minutes = 180;
+    # Later, once caught up: delete these two lines (nightly at 01:30, 180 minutes).
   };
+
+  storage.alwaysMounted = ["Lilac"];
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
   services.postgresql.dataDir = "/storage/Lilac/postgresql/${config.services.postgresql.package.psqlSchema}";
   systemd.services.postgresql.unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
-  services.dodo-delivery-service = {
-    enable = true;
-    orchard = "/storage/Lilac/Orchard";
-    device = "locomotive";
-    calibreIntake = true;
-    autoAdopt = {
-      enable = true;
-      types = ["paper"]; # immediate, 10 at a time
-      night.types = [
-        #"book"
-      ]; # 20 an hour, 01:00–04:00: about 80 a night
-      batch = 20;
-    };
-  };
-
-  systemd.services.dodo-delivery-service = {
-    environment.TMPDIR = "/storage/Lilac/tmp";
-    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
-  };
-  systemd.services.dds-adopt = {
-    environment.TMPDIR = "/storage/Lilac/tmp";
-    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
-  };
-  systemd.services.dds-adopt-night = {
-    environment.TMPDIR = "/storage/Lilac/tmp";
-    serviceConfig.ReadWritePaths = ["/storage/Lilac/tmp"];
-  };
-
-  # Big uploads go to disk, not RAM (/tmp is a tmpfs on Locomotive)
   systemd.tmpfiles.rules = [
     "d /storage/Lilac/tmp 1777 root root 7d"
     "d /storage/Lilac/postgresql 0700 postgres postgres -"
   ];
-
-  systemd.services.calibre-server = {
-    environment = {
-      TMPDIR = "/storage/Lilac/tmp";
-      CALIBRE_TEMP_DIR = "/storage/Lilac/tmp";
-    };
-    unitConfig.RequiresMountsFor = ["/storage/Lilac"];
-  };
 
   users.users.syncthing.extraGroups = ["storage"];
   systemd.services.syncthing.serviceConfig.UMask = "0002";
