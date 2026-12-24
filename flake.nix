@@ -44,7 +44,7 @@
     };
 
     well = {
-      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git?ref=master";
+      url = "git+ssh://gitea@git.platatoo.com:2222/wwinnett/well.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798091351,
-        "narHash": "sha256-4cDKCYWK+l1XDSqCXZ/x9I4kHB4U2KnJnO3K9olDxWs=",
+        "lastModified": 1798104256,
+        "narHash": "sha256-gvssbeapm/nAnV+RYisNTBybeXk6lKZj4TCX107noHI=",
         "ref": "main",
-        "rev": "c383a1532229bbf68a1f35d7521f19070c7bc7f2",
-        "revCount": 33,
+        "rev": "fe0e0bb57116e8f526a3c6736b103afb86d059b9",
+        "revCount": 34,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git"
       },
@@ -471,6 +471,27 @@
         "type": "github"
       }
     },
+    "pokedex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798104067,
+        "narHash": "sha256-pybALJcufUG36lxZj94jtAO0msRpoXwngxsbZarCrqA=",
+        "ref": "master",
+        "rev": "052692796a4d2ac3e62e4f7b7fad4a2cbd59b340",
+        "revCount": 7,
+        "type": "git",
+        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Pokedex.git"
+      },
+      "original": {
+        "ref": "master",
+        "type": "git",
+        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Pokedex.git"
+      }
+    },
     "root": {
       "inputs": {
         "dodo-delivery-service": "dodo-delivery-service",
@@ -482,6 +503,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_3",
         "nixvim": "nixvim",
+        "pokedex": "pokedex",
         "rust-overlay": "rust-overlay_2",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
@@ -729,12 +751,12 @@
         "rev": "c321e68da8888271e2168fefd042c1bf17b5ce60",
         "revCount": 9,
         "type": "git",
-        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git"
+        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/well.git"
       },
       "original": {
         "ref": "main",
         "type": "git",
-        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Well.git"
+        "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/well.git"
       }
     }
   },
