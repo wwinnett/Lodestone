@@ -28,6 +28,8 @@
     self.inputs.sops-nix.nixosModules.sops
 
     self.nixosModules.calibre
+
+    self.nixosModules.profiles
   ];
 
   i18n.defaultLocale = "en_US.UTF-8";

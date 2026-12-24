@@ -91,6 +91,7 @@
         ./resources
         ./machines
         ./shells
+        ./configurations
       ];
     };
 }

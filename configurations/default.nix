@@ -8,10 +8,15 @@
 #
 #   profiles.shortstack = { enable = true; role = "outpost"; };
 {lib, ...}: let
-  homeManager = ["general"]; # home-manager profiles (profiles.gaming, …): imported elsewhere
+  # Not NixOS profiles: home-manager profiles, and anything else that lives here
+  notProfiles = ["general" "citizens"];
   entries = builtins.readDir ./.;
-  dirs = lib.filterAttrs (name: type: type == "directory" && !(lib.elem name homeManager)) entries;
-  profiles = lib.mapAttrs (name: _: ./. + "/${name}") dirs;
+  isProfile = name: type:
+    type
+    == "directory"
+    && !(lib.elem name notProfiles)
+    && builtins.pathExists (./. + "/${name}/default.nix");
+  profiles = lib.mapAttrs (name: _: ./. + "/${name}") (lib.filterAttrs isProfile entries);
 in {
   flake.nixosModules =
     profiles

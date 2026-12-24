@@ -17,7 +17,7 @@
     self.nixosModules.gitea
     self.nixosModules.pihole
     self.nixosModules.backups
-    self.nixosModules.shortstack # DDS + Pokedex + the Well, Calibre, Anki
+    # self.nixosModules.shortstack # DDS + Pokedex + the Well, Calibre, Anki
 
     self.nixosModules.live
     # self.ecosystem.monitoring
