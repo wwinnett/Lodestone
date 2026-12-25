@@ -46,6 +46,10 @@
   profiles.shortstack = {
     enable = true;
     role = "outpost";
+    cache = {
+      enable = true;
+      publicKey = "locomotive-1:jrTMP8eK17RUhNjDVaz8gLGxS66dFEu0EBGVLxnAMyk=";
+    };
   };
 
   ## Profiles:
