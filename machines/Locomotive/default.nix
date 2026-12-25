@@ -22,8 +22,12 @@
     enable = true;
     role = "host";
     orchard = "/storage/Lilac/Orchard";
-    scratch = "/storage/Lilac/tmp"; # big uploads go to disk, not RAM (/tmp is a tmpfs here)
-    https = true; # after turning on HTTPS certificates in the Tailscale admin console
+    scratch = "/storage/Lilac/tmp";
+    https = true;
+    cache = {
+      enable = true;
+      publicKey = "locomotive-1:jrTMP8eK17RUhNjDVaz8gLGxS66dFEu0EBGVLxnAMyk=";
+    };
   };
 
   services.well = {
