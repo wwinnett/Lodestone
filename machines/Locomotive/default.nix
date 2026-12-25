@@ -37,11 +37,6 @@
     # Later, once caught up: delete these two lines (nightly at 01:30, 180 minutes).
   };
 
-  cache = {
-    enable = true;
-    publicKey = "locomotive-1:jrTMP8eK17RUhNjDVaz8gLGxS66dFEu0EBGVLxnAMyk=";
-  }; # what cat printed
-
   storage.alwaysMounted = ["Lilac"];
   systemd.services."u9fs@".unitConfig.RequiresMountsFor = ["/storage/Lilac"];
 
