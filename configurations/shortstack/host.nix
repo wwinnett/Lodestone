@@ -61,7 +61,19 @@ in
     # Gitea: the source of every flake input. (The small Nix cache joins it later.)
     ecosystem.gitea.enable = true;
 
-    networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ p.dds p.pokedex ];
+    networking.firewall.interfaces.tailscale0.allowedTCPPorts =
+      [ p.dds p.pokedex ] ++ lib.optional cfg.cache.enable cfg.cache.port;
+
+    # The small cache: serves what outposts pushed into this store, signed.
+    # Key (once): nix-store --generate-binary-cache-key <host>-1 /var/lib/secrets/harmonia.secret /var/lib/secrets/harmonia.pub
+    services.harmonia.cache = lib.mkIf cfg.cache.enable {
+      enable = true;
+      signKeyPaths = [ "/var/lib/secrets/harmonia.secret" ];
+      settings = {
+        bind = "0.0.0.0:${toString cfg.cache.port}";
+        priority = 30;          # ahead of cache.nixos.org (40)
+      };
+    };
 
     systemd.services.shortstack-https = lib.mkIf cfg.https {
       description = "Shortstack: Pokedex over https on the tailnet";

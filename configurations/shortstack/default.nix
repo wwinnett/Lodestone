@@ -51,6 +51,18 @@ in
       pokedex = port // { default = 8097; };    # 8096 is Jellyfin on Loom
       well = port // { default = 8098; };
     };
+    cache = {
+      enable = lib.mkEnableOption ''
+        a small Nix binary cache on the host: outposts push the packages they build
+        themselves (DDS, the Well, Pokedex) with `shortstack-push`, and fetch from it first'';
+      port = port // { default = 5080; };
+      publicKey = lib.mkOption {
+        type = lib.types.str;
+        default = "";
+        example = "locomotive-1:AbCd…=";
+        description = "The host's public signing key (/var/lib/secrets/harmonia.pub); outposts trust it.";
+      };
+    };
     https = lib.mkEnableOption ''
       serving Pokedex at https://<host>.<tailnet>.ts.net through `tailscale serve`
       (turn on HTTPS certificates in the Tailscale admin console first)'';
