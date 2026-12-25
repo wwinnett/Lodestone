@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798104256,
-        "narHash": "sha256-gvssbeapm/nAnV+RYisNTBybeXk6lKZj4TCX107noHI=",
+        "lastModified": 1798189149,
+        "narHash": "sha256-W2P7+TMPsfGP7ua3FPdX3ERxlAmOqZX4fDIWPIr08b0=",
         "ref": "main",
-        "rev": "fe0e0bb57116e8f526a3c6736b103afb86d059b9",
-        "revCount": 34,
+        "rev": "8d7e2be7eee94c3c7e349e0001dcf13154430c1f",
+        "revCount": 35,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git"
       },
@@ -745,11 +745,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798092184,
-        "narHash": "sha256-+ZTqNkpz+NZCZq+Qvz3bBuSTL1NJ8EfyrgNIt3Dw1p0=",
+        "lastModified": 1798188830,
+        "narHash": "sha256-mr5rqoPI2xpgRLJ8UdbhJp01uEtbrZ63zi0osuMFwjc=",
         "ref": "main",
-        "rev": "c321e68da8888271e2168fefd042c1bf17b5ce60",
-        "revCount": 9,
+        "rev": "3834d3359d2f53551cb21e032a0b8baac7b13460",
+        "revCount": 10,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/well.git"
       },
