@@ -20,6 +20,7 @@ in
     self.nixosModules.well              # the Well's Postgres: on wherever services.well is
     inputs.pokedex.nixosModules.default
     self.nixosModules.anki              # on only with ecosystem.anki.enable
+    self.nixosModules.gitea             # on only with ecosystem.gitea.enable
     ./host.nix
     ./outpost.nix
   ];

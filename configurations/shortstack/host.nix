@@ -58,6 +58,9 @@ in
     };
     ecosystem.anki.enable = true;
 
+    # Gitea: the source of every flake input. (The small Nix cache joins it later.)
+    ecosystem.gitea.enable = true;
+
     networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ p.dds p.pokedex ];
 
     systemd.services.shortstack-https = lib.mkIf cfg.https {
