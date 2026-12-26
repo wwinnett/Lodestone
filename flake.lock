@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798270338,
-        "narHash": "sha256-+sTvOi9DeLALerxXnfgEXOQtlZ4xQs3kbqcABjKx43s=",
+        "lastModified": 1798271127,
+        "narHash": "sha256-s02V3x89MFtgGljnfV8EM79ZMqnQTBo7ML30XykNddQ=",
         "ref": "main",
-        "rev": "46246de97ea8f26d3f45f4a5e3ed98fa3bdfdd44",
-        "revCount": 43,
+        "rev": "e64d504187be2e2d24209c890c121558acefa877",
+        "revCount": 44,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git"
       },
