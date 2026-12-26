@@ -8,19 +8,23 @@
 # the host when it can; its own DDS and Well are switched on when needed.
 # The service modules themselves live in their repos; this file only decides
 # which of them run here and how they find each other.
-{ config, lib, inputs, self, ... }:
-let
-  cfg = config.profiles.shortstack;
-  port = lib.mkOption { type = lib.types.port; };
-in
 {
+  config,
+  lib,
+  inputs,
+  self,
+  ...
+}: let
+  cfg = config.profiles.shortstack;
+  port = lib.mkOption {type = lib.types.port;};
+in {
   imports = [
     self.nixosModules.dodo-delivery-service
     inputs.well.nixosModules.default
-    self.nixosModules.well              # the Well's Postgres: on wherever services.well is
+    self.nixosModules.well # the Well's Postgres: on wherever services.well is
     inputs.pokedex.nixosModules.default
-    self.nixosModules.anki              # on only with ecosystem.anki.enable
-    self.nixosModules.gitea             # on only with ecosystem.gitea.enable
+    self.nixosModules.anki # on only with ecosystem.anki.enable
+    self.nixosModules.gitea # on only with ecosystem.gitea.enable
     ./host.nix
     ./outpost.nix
   ];
@@ -28,7 +32,7 @@ in
   options.profiles.shortstack = {
     enable = lib.mkEnableOption "Shortstack (DDS + Pokedex + the Well)";
     role = lib.mkOption {
-      type = lib.types.enum [ "host" "outpost" ];
+      type = lib.types.enum ["host" "outpost"];
       description = "host: the full brain (one per tailnet). outpost: its own front end, the host when reachable.";
     };
     host = lib.mkOption {
@@ -47,15 +51,15 @@ in
       description = "Disk space for big temporary files (uploads, Calibre), so they stay out of RAM.";
     };
     ports = {
-      dds = port // { default = 8095; };
-      pokedex = port // { default = 8097; };    # 8096 is Jellyfin on Loom
-      well = port // { default = 8098; };
+      dds = port // {default = 8095;};
+      pokedex = port // {default = 8097;}; # 8096 is Jellyfin on Loom
+      well = port // {default = 8098;};
     };
     cache = {
       enable = lib.mkEnableOption ''
         a small Nix binary cache on the host: outposts push the packages they build
         themselves (DDS, the Well, Pokedex) with `shortstack-push`, and fetch from it first'';
-      port = port // { default = 5080; };
+      port = port // {default = 5080;};
       publicKey = lib.mkOption {
         type = lib.types.str;
         default = "";
@@ -67,4 +71,7 @@ in
       serving Pokedex at https://<host>.<tailnet>.ts.net through `tailscale serve`
       (turn on HTTPS certificates in the Tailscale admin console first)'';
   };
+  # DDS may steer the TV player (its socket belongs to group tv)
+  systemd.services.dodo-delivery-service.serviceConfig.SupplementaryGroups =
+    lib.mkIf config.ecosystem.tvPlayer.enable ["tv"];
 }
