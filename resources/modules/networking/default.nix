@@ -12,7 +12,7 @@
       nssmdns4 = true;
       publish = {
         enable = true;
-        publish-addresses = true;
+        addresses = true;
       };
       allowInterfaces = lib.mkDefault [];
     };
