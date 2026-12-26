@@ -15,6 +15,7 @@
     self.nixosModules.pihole
     self.nixosModules.backups
     self.nixosModules.live
+    self.nixosModules.tv-player
   ];
 
   ## Shortstack: this is the host (the full brain).
@@ -28,6 +29,10 @@
       enable = true;
       publicKey = "locomotive-1:jrTMP8eK17RUhNjDVaz8gLGxS66dFEu0EBGVLxnAMyk=";
     };
+  };
+  ecosystem.tvPlayer = {
+    enable = true;
+    controllers = ["tarobutter" "dds"];
   };
 
   services.well = {
