@@ -71,7 +71,4 @@ in {
       serving Pokedex at https://<host>.<tailnet>.ts.net through `tailscale serve`
       (turn on HTTPS certificates in the Tailscale admin console first)'';
   };
-  # DDS may steer the TV player (its socket belongs to group tv)
-  systemd.services.dodo-delivery-service.serviceConfig.SupplementaryGroups =
-    lib.mkIf config.ecosystem.tvPlayer.enable ["tv"];
 }

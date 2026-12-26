@@ -1,6 +1,11 @@
 ## resources/modules/networking/default.nix
 ## Common files used by all machines for networking
-{ config, lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
   services = {
     avahi = {
       enable = true;
@@ -19,19 +24,19 @@
     };
     timesyncd = {
       enable = true;
-      servers = [ "time.cloudflare.com" "pool.ntp.org" ];
+      servers = ["time.cloudflare.com" "pool.ntp.org"];
     };
   };
-  networking = { 
+  networking = {
     enableIPv6 = false;
     firewall = {
       enable = true;
-      allowedUDPPorts = [ config.services.tailscale.port ];
+      allowedUDPPorts = [config.services.tailscale.port];
       checkReversePath = "loose";
-      trustedInterfaces = [ "tailscale0" ];
+      trustedInterfaces = ["tailscale0"];
     };
 
-    nameservers = [ "1.1.1.1" "8.8.8.8" "100.100.100.100" ];
+    nameservers = ["1.1.1.1" "8.8.8.8" "100.100.100.100"];
     networkmanager.enable = true;
   };
 
@@ -41,8 +46,8 @@
   # finishes its handshake. Make nginx wait for tailscaled, and give it
   # enough retries to survive that delay instead of crash-looping to death.
   systemd.services.nginx = {
-    after = [ "tailscaled.service" ];
-    wants = [ "tailscaled.service" ];
+    after = ["tailscaled.service"];
+    wants = ["tailscaled.service"];
     serviceConfig = {
       Restart = lib.mkForce "on-failure";
       RestartSec = lib.mkForce "5s";
@@ -59,7 +64,7 @@
       IdentitiesOnly yes
   '';
 
-  environment.systemPackages = with pkgs; [ 
+  environment.systemPackages = with pkgs; [
     inetutils
     nettools
     openssh
