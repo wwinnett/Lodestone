@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798197841,
-        "narHash": "sha256-GEuVx2jOAoGTDZo8IGKfX3SenCjvLaWjGyEB4tByd5c=",
+        "lastModified": 1798263035,
+        "narHash": "sha256-DlKnILTSvcXYs8Xq+SmbmsqdJlbVCjRNavVMRbOa/JQ=",
         "ref": "main",
-        "rev": "ddd5c36eb7b7606e2b3025cfdf8ea6e3d1ea1dd2",
-        "revCount": 40,
+        "rev": "52922bd64604de5f4bb6e5eb9cdaeb22421d77ce",
+        "revCount": 41,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/DodoDeliveryService.git"
       },
@@ -478,11 +478,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798104067,
-        "narHash": "sha256-pybALJcufUG36lxZj94jtAO0msRpoXwngxsbZarCrqA=",
+        "lastModified": 1798263410,
+        "narHash": "sha256-Ywy3IP1Sf4lfFLn9muzrihI1N6vf6ofQ+IHLGHsWtwc=",
         "ref": "master",
-        "rev": "052692796a4d2ac3e62e4f7b7fad4a2cbd59b340",
-        "revCount": 7,
+        "rev": "b9e2e717396b267df11f827787b7968e11f2fa8b",
+        "revCount": 9,
         "type": "git",
         "url": "ssh://gitea@git.platatoo.com:2222/wwinnett/Pokedex.git"
       },

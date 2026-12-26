@@ -24,6 +24,7 @@
     ++ lib.optional (config.users.groups ? jellyfin) "jellyfin"
     ++ lib.optional (config.users.groups ? storage) "storage"
     ++ lib.optional (config.users.groups ? media) "media"
+    ++ lib.optional (config.users.groups ? tv) "tv"
     ++ lib.optional (config.users.groups ? audio) "audio"
     ++ lib.optional (config.users.groups ? go2rtc) "go2rtc"
     ++ lib.optional (config.users.groups ? u9fs) "u9fs"

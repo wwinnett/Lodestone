@@ -73,6 +73,11 @@
     users.tarobutter.enable = true;
   };
 
+  powerManagement = {
+    cpuFreqGovernor = "ondemand"; # clock up only when there's work
+    cpufreq.max = 1200000; # kHz: 1.2 GHz, less heat; raise later with a fan
+  };
+
   services.u9fs-server = {
     enable = true;
     tailscaleIP = "100.106.125.87";
